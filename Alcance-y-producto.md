@@ -81,7 +81,7 @@ Cifras del repositorio al 2026‑09‑25: 154 issues, 34 pull requests, 1378 pru
 | v0.1.1 | borrador | Corrige ruta del renderer e ícono; añade smoke de producción al release. |
 | v0.2.0 | publicada | Flujo conversacional. |
 | v0.2.1 | **Latest** | Correcciones de onboarding y chat. |
-| v0.5.0 / v0.6.0 | fusionadas en `main` | Sin release publicada aún; publicar es gesto del humano. |
+| v0.6.0 | borrador con 3 instaladores (2026‑09‑25) | Todo lo fusionado desde v0.2.1: prácticas dinámicas, lista de lecciones, lección en karaoke, gramática con tres formas, escena visible, voz obligatoria, corrector en inglés. Publicar es gesto del humano. |
 
 Ver [[Release y distribución]] para la mecánica.
 

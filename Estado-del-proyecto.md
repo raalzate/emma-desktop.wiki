@@ -6,7 +6,7 @@ Fuente: `STATUS.md` del repo (lo imprime el hook SessionStart). Solo va lo verif
 - **Rama:** `main` · **Veredicto:** VERDE (`pnpm gate`)
 - **Forja:** https://github.com/raalzate/emma-desktop — `main` protegida (PR + check `gate`, aplica a admins)
 - **Último release publicado:** v0.2.1 (2026‑09‑13, Latest)
-- **Fusionado sin release:** v0.5.0 (lecciones accionables, escena visible, voz obligatoria) y v0.6.0 (prácticas dinámicas), 2026‑09‑25
+- **Release v0.6.0 (2026‑09‑25):** tag `v0.6.0` sobre `main` (`eac7667`), build de release verde en las tres plataformas y **borrador** con `EMMA-0.6.0-arm64.dmg`, `EMMA.Setup.0.6.0.exe` y `EMMA-0.6.0.AppImage`. Incluye todo lo fusionado desde v0.2.1 (milestones v0.5.0 y v0.6.0 más el fix #188). Publicar el borrador es gesto del humano; al publicarse, la vitrina lo toma sola.
 - **Vitrina:** https://raalzate.github.io/emma-desktop/
 
 ## Señales del gate
@@ -46,7 +46,7 @@ Fuente: `STATUS.md` del repo (lo imprime el hook SessionStart). Solo va lo verif
 - **Smoke no corre en el gate de CI** (omitido ≠ pasó); cubre el gate local y el workflow de release.
 - **Artículos REVIEW** (1, 4, 6, 7, 9, 10, 13): sin comando que falle; los juzga la revisión.
 - **Comprobación de duración mínima del audio** no corre en el camino real (declarado en el BPMN de voz).
-- **Sin release publicada** con v0.5.0/v0.6.0: publicar es gesto del humano.
+- **v0.6.0 en borrador:** los instaladores existen; falta el gesto humano de publicar.
 
 ## Diseño visual vigente
 
