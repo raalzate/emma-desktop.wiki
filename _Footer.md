@@ -1,0 +1,1 @@
+EMMA Desktop · Trabajo Integrador · Maestría en Computación para el Desarrollo de Aplicaciones Inteligentes (EISC, Universidad del Valle) · Código Apache‑2.0 en [raalzate/emma-desktop](https://github.com/raalzate/emma-desktop)
