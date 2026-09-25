@@ -2,7 +2,12 @@
 
 **EMMA** es una tutora de inglés conversacional **local-first** para profesionales de TI. Pone al aprendiz en una escena de trabajo (una daily, un code review, una entrevista, un incidente en producción), conversa con él **100 % en inglés** hasta cerrar la escena, anota los errores sin interrumpir y al final entrega un reporte con lección, repaso y próximo escenario. La IA corre en el equipo del usuario (Gemma 4 sobre WebGPU); la nube es opcional y explícita.
 
-Es el **Trabajo Integrador** de la Maestría en Computación para el Desarrollo de Aplicaciones Inteligentes (CODING) de la Universidad del Valle. Ver [[Contexto académico]].
+Es el **Trabajo Integrador** de la [Maestría en Computación para el Desarrollo de Aplicaciones Inteligentes (CODING)](https://eisc.univalle.edu.co/index.php/programas-academicos/maestria-en-computacion-para-el-desarrollo-de-aplicaciones-inteligentes) de la Escuela de Ingeniería de Sistemas y Computación, Universidad del Valle.
+
+- **Estudiantes:** Oscar Andrés Osorio (oscar.andres.osorio@correounivalle.edu.co) · Raúl Alzate (raul.alzate@correounivalle.edu.co)
+- **Asesor:** Raúl E. Gutiérrez de Piñerez Reyes, Ph.D. (raul.gutierrez@correounivalle.edu.co) — Docente Asociado, profesor GUIA (Grupo de Investigación de Inteligencia Artificial), área de Procesamiento de Lenguaje Natural, EISC.
+
+Ver [[Contexto académico]].
 
 | Enlace | Qué es |
 |---|---|

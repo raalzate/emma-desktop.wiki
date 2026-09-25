@@ -19,7 +19,24 @@ El programa forma expertos en «ideación y materialización de aplicaciones int
 
 El plan de estudios contempla **tres Trabajos Integradores (I, II y III)**, uno por semestre, en momentos de 9 semanas y con 12 créditos prácticos en total. EMMA Desktop es el proyecto que atraviesa esos tres momentos: un producto real, instalable, evaluable con métricas y con una arquitectura que se puede defender.
 
-Autor: Raúl Alzate (GitHub `raalzate`). Repositorio: https://github.com/raalzate/emma-desktop.
+## Equipo
+
+| Rol | Nombre | Contacto |
+|---|---|---|
+| Estudiante | Oscar Andrés Osorio | oscar.andres.osorio@correounivalle.edu.co |
+| Estudiante | Raúl Alzate (GitHub `raalzate`) | raul.alzate@correounivalle.edu.co |
+| Asesor | **Raúl E. Gutiérrez de Piñerez Reyes, Ph.D.** | raul.gutierrez@correounivalle.edu.co |
+
+Sobre el asesor: Docente Asociado de la EISC, profesor del **GUIA** (Grupo de Investigación de Inteligencia Artificial), área de **Procesamiento de Lenguaje Natural**. La asesoría es la que orienta las decisiones de IA y PLN del proyecto: el reparto «el LLM juzga, el código decide», la corrección silenciosa por clasificación de errores y la línea de destilación de la [[Propuesta de Machine Learning]].
+
+Repositorio: https://github.com/raalzate/emma-desktop.
+
+## Referencias
+
+- Programa CODING (EISC, Universidad del Valle): https://eisc.univalle.edu.co/index.php/programas-academicos/maestria-en-computacion-para-el-desarrollo-de-aplicaciones-inteligentes
+- Escuela de Ingeniería de Sistemas y Computación: https://eisc.univalle.edu.co/
+- Repositorio del proyecto: https://github.com/raalzate/emma-desktop
+- Vitrina pública: https://raalzate.github.io/emma-desktop/
 
 ## Cómo EMMA responde a los objetivos del programa
 
