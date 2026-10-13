@@ -101,6 +101,7 @@ Cada turno reconstruye el contexto **completo** en un solo prompt: memoria de es
 
 1. **Apertura segura**: el streaming se muestra en la burbuja solo si las primeras palabras no traen fuga de identidad («as an AI»), script no latino ni resaludo. Si es sospechosa, se oculta y se valida completa.
 2. **¿La respuesta sirve?** Saneado (identidad, saludo repetido, muletilla repetida, brevedad de 3 oraciones). Si suena a máquina: se pide otra versión; si tampoco: «dilo más simple»; al tercer fallo la tutora **retoma la pregunta abierta** con una recuperación anclada a la escena, sin declarar amnesia.
+   - **Juez de escena** (desde v0.9.0): una línea válida en el 1.er o 2.º intento se contrasta con los hechos de la escena (quién es, qué pasó, a qué hora) y con el rol del personaje. Primero un chequeo determinista gratis (deriva de hora), después el LLM con 60 tokens y 4 s de tope. Si la línea se sale de la escena, cuenta como fallida y pasa al siguiente intento; si el juez no responde a tiempo o su JSON no es válido, la línea se acepta: el juez nunca bloquea la conversación.
 3. **Timeout de 60 s**: se rescatan los tokens parciales; si no hay ninguno, una disculpa en personaje. Nunca un error técnico.
 
 Diagrama completo en [[Diagramas BPMN]] (Turno de chat).
@@ -156,7 +157,7 @@ La lección de Emma es generada (380 tokens); si el modelo falla o devuelve basu
 
 ## 10. Voz
 
-Un mismo mecanismo de micrófono sirve al chat y al laboratorio: se graba, se transcribe con Whisper sin salir del equipo y, según desde dónde se grabó, el texto entra como nota de voz o se compara con lo que había que pronunciar. Emma habla por Web Speech con karaoke por palabra. Algunos turnos exigen voz (con salida de emergencia).
+Un mismo mecanismo de micrófono sirve al chat y al laboratorio: se graba, se transcribe con Whisper sin salir del equipo y, según desde dónde se grabó, el texto entra como nota de voz o se compara con lo que había que pronunciar. Emma habla con una voz neuronal **local** (Kokoro en un Web Worker con WASM, desde v0.9.0–v0.9.1) con karaoke por palabra; la voz del sistema (Web Speech) solo cubre mientras baja el modelo o si falla. Algunos turnos exigen voz (con salida de emergencia). Ver [[IA local e híbrida]].
 
 ## Invariantes que fijan las pruebas
 

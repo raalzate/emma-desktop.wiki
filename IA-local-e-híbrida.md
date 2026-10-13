@@ -9,11 +9,29 @@ EMMA es **local‑first**: en modo local no sale un byte del equipo. La nube es 
 | Generación de texto (local) | **Gemma 4** en formato `.litertlm` vía `@litert-lm/core` sobre **WebGPU** | Renderer. Modelos en `userData/models/litert`, servidos por el protocolo `litert-model://`. |
 | Generación de texto (nube, opcional) | Gemini · OpenAI · Anthropic por `fetch`, sin SDKs | Proceso main. Llaves cifradas con `safeStorage` (llavero del SO). |
 | Reconocimiento de voz (STT) | **Whisper** vía `@huggingface/transformers` | Renderer. Transcribe sin subir nada. |
-| Síntesis de voz + karaoke | **Web Speech API** (`speechSynthesis`, eventos `boundary` para timings por palabra) | Renderer. |
+| Síntesis de voz + karaoke | **Kokoro‑82M** vía `kokoro-js` (WASM fp32), con **Web Speech API** solo de respaldo | Renderer, en un Web Worker. Sin nube. Ver [Voz](#voz-kokoro-local-sin-nube). |
 | Gramática silenciosa | Llamada estructurada a Gemma (reemplaza al T5 del prototipo) | Renderer, vía el router. |
 | Corrector ortográfico | Diccionario en‑US del sistema forzado en todas las plataformas | Proceso main. |
 
 La app detecta la RAM y recomienda el Gemma que cabe: **E2B (~2 GB)** o **E4B (~3 GB)**. Se descarga una vez.
+
+## Voz: Kokoro local, sin nube
+
+Desde v0.9.1 la voz de Emma es **100 % local**:
+
+- **Kokoro‑82M** (`onnx-community/Kokoro-82M-v1.0-ONNX`) corre en un **Web Worker con WASM fp32**, en CPU. No usa WebGPU a propósito: allí competía con Gemma por la GPU y su memoria (2–16 s al primer sonido y un cierre de la app en v0.9.0).
+- Se sintetiza **oración por oración**: la primera suena mientras se preparan las siguientes; un mensaje ya escuchado vuelve a sonar desde caché. Cada protopersona conserva su voz y el karaoke sigue resaltando lo que se dice.
+- Medido en la app real con Gemma cargada: 10/10 reproducciones sin cierres, primer sonido 0,5–8,4 s (mediana ~3 s), 0,25 s con caché.
+- La primera vez se descarga el modelo de voz (**~326 MB**, una sola vez, de Hugging Face); mientras tanto, o si Kokoro falla, habla la voz del sistema (**Web Speech**). La cadena es Kokoro ⇒ Web Speech.
+- El runtime WASM de onnxruntime viene **empaquetado** en la app (`app://-/ort/`), no de un CDN: lo único que se descarga es el modelo.
+- **Edge‑TTS se retiró:** Microsoft responde 403 a su endpoint no oficial desde ~2026‑10‑10, y una voz en línea contradecía el local‑first.
+- En Settings → Protopersonas, «Play voice sample» deja escuchar a cada personaje y muestra qué voz usa (por ejemplo «Kokoro · af_kore · US English»).
+
+Rendimiento pendiente: en WASM de un hilo Kokoro va a **RTF 1,6–1,9** (más cómputo que audio); con hilos (COOP/COEP) bajaría a ~0,5.
+
+## Deuda de local‑first: el motor de Gemma (#248)
+
+El motor `@litert-lm/core` que corre Gemma todavía **se carga desde jsdelivr**. Es la última pieza del modo local que depende de un CDN; queda en el milestone v0.9.2 — IA local sin CDN. El runtime WASM de la voz y el de Whisper ya van empaquetados.
 
 ## El puerto único: `LlmGenerate`
 
@@ -58,6 +76,7 @@ Módulos: `router.ts` (decisión), `providers.ts` (local/remoto), `litert-engine
 | Turno de onboarding | 220 |
 | Extracción estricta (onboarding) | 20 |
 | Observación del turno (juez) | 80 |
+| Juez de escena (fidelidad) | 60 |
 | Briefing de escena | 180 |
 | Lección de cierre | 380 |
 | Teach me (enseñanza) | 512 |
@@ -66,7 +85,7 @@ Módulos: `router.ts` (decisión), `providers.ts` (local/remoto), `litert-engine
 | Fonética | 460 |
 | Traducción | 512 |
 
-Y presupuestos de reloj: 60 s por turno de chat (con rescate de tokens parciales), 4 s para el juez del turno (pasado eso responde la heurística determinista).
+Y presupuestos de reloj: 60 s por turno de chat (con rescate de tokens parciales), 4 s para el juez del turno (pasado eso responde la heurística determinista) y 4 s para el juez de escena (pasado eso la línea se acepta: el juez nunca bloquea la conversación).
 
 ## Privacidad y seguridad
 

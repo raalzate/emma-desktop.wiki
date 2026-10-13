@@ -24,7 +24,7 @@ Ver [[Contexto académico]].
 
 **Cómo está hecha**
 - [[Arquitectura]] — capas + hexagonal, procesos Electron, C4 (contexto y contenedores), persistencia e IPC.
-- [[IA local e híbrida]] — router de motores, Gemma/LiteRT‑LM, Whisper, Web Speech, presupuestos de tokens, privacidad.
+- [[IA local e híbrida]] — router de motores, Gemma/LiteRT‑LM, Whisper, voz local Kokoro, presupuestos de tokens, privacidad.
 - [[Flujos agénticos]] — el patrón «el LLM juzga, el código decide», onboarding ReAct, turno de chat, juez del turno, cierre y feedback.
 - [[Diagramas BPMN]] — las vistas de proceso del producto (turno de chat, ruta y progresión, repaso SRS, voz y pronunciación, onboarding, simulación y feedback).
 
@@ -45,8 +45,8 @@ interface / components  ──►  application  ──►  domain
               └──► infrastructure ──┘   (store JSON por IPC, adaptadores de IA)
 ```
 
-Las flechas solo apuntan hacia adentro. El dominio no conoce React, Electron ni red: recibe puertos (`LlmGenerate`, repositorios) por inyección de dependencias. Ese es el principio que hace posible probar 1378 comportamientos sin un solo modelo cargado.
+Las flechas solo apuntan hacia adentro. El dominio no conoce React, Electron ni red: recibe puertos (`LlmGenerate`, repositorios) por inyección de dependencias. Ese es el principio que hace posible probar 1935 comportamientos sin un solo modelo cargado.
 
 ## Stack
 
-Electron 39 · Next.js 15 (App Router, export estático) · React 18 · TypeScript 5 estricto · Tailwind 3 + shadcn/Radix · Gemma 4 `.litertlm` vía `@litert-lm/core` (WebGPU) · Whisper vía `@huggingface/transformers` · Web Speech API (TTS + karaoke) · Vitest · pnpm.
+Electron 39 · Next.js 15 (App Router, export estático) · React 18 · TypeScript 5 estricto · Tailwind 3 + shadcn/Radix · Gemma 4 `.litertlm` vía `@litert-lm/core` (WebGPU) · Whisper vía `@huggingface/transformers` · Kokoro‑82M vía `kokoro-js` en Web Worker WASM (TTS local + karaoke, Web Speech de respaldo) · Vitest · pnpm.
