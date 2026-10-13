@@ -29,9 +29,9 @@ Desde v0.9.1 la voz de Emma es **100 % local**:
 
 Rendimiento pendiente: en WASM de un hilo Kokoro va a **RTF 1,6–1,9** (más cómputo que audio); con hilos (COOP/COEP) bajaría a ~0,5.
 
-## Deuda de local‑first: el motor de Gemma (#248)
+## Sin CDN: el motor de Gemma empaquetado (v0.9.2)
 
-El motor `@litert-lm/core` que corre Gemma todavía **se carga desde jsdelivr**. Es la última pieza del modo local que depende de un CDN; queda en el milestone v0.9.2 — IA local sin CDN. El runtime WASM de la voz y el de Whisper ya van empaquetados.
+Desde v0.9.2 (#248) el motor `@litert-lm/core` que corre Gemma, su dependencia `@litertjs/wasm-utils` y su WASM se copian a `public/litert/` en cada build y se sirven desde `app://-/litert/`; antes de crear el engine se llama a `loadLiteRtLm("/litert/wasm/")`, porque si no `Engine.create` pediría el WASM a jsdelivr. Junto con el runtime de onnxruntime (v0.9.1), el modo local ya no depende de ningún CDN: la red solo se usa para la primera descarga de los modelos.
 
 ## El puerto único: `LlmGenerate`
 

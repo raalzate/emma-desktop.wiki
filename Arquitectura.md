@@ -37,7 +37,7 @@ flowchart LR
   A["Aprendiz<br/>profesional de TI"]
   E["EMMA Desktop<br/>tutora de inglés local-first"]
   N["Proveedores de IA en la nube<br/>Gemini · OpenAI · Anthropic<br/>(opcional, por ajuste)"]
-  H["Hugging Face / CDN<br/>modelos Gemma .litertlm, Whisper y Kokoro<br/>(motor de Gemma aún por jsdelivr, #248)"]
+  H["Hugging Face / CDN<br/>modelos Gemma .litertlm, Whisper y Kokoro<br/>(solo la primera descarga; los motores van empaquetados)"]
   G["GitHub Releases<br/>instaladores y auto-update"]
   A -- "conversa, dicta, escucha" --> E
   E -- "genera texto (solo modo híbrido/remoto)" --> N

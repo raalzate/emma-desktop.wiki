@@ -33,7 +33,7 @@ Lo que el usuario descarga después de instalar, una sola vez y desde la propia 
 | Modelo Gemma 4 `.litertlm` (E2B o E4B) | ~2–3 GB | al configurar el modo local |
 | Modelo de voz Kokoro‑82M | ~326 MB | la primera vez que Emma habla; mientras tanto suena la voz del sistema |
 
-Después, la voz funciona sin conexión. Queda una dependencia de red en tiempo de ejecución: el motor de Gemma (`@litert-lm/core`) todavía se pide a jsdelivr (#248, milestone v0.9.2).
+Después, todo funciona sin conexión. Desde **v0.9.2** el motor de Gemma (`@litert-lm/core`) y su WASM (dos variantes, unos 37 MB) también van dentro del instalador (#248), así que la app ya no pide nada a un CDN en tiempo de ejecución.
 
 ## Notas de release (bloqueante)
 

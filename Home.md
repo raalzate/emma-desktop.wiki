@@ -45,7 +45,7 @@ interface / components  ──►  application  ──►  domain
               └──► infrastructure ──┘   (store JSON por IPC, adaptadores de IA)
 ```
 
-Las flechas solo apuntan hacia adentro. El dominio no conoce React, Electron ni red: recibe puertos (`LlmGenerate`, repositorios) por inyección de dependencias. Ese es el principio que hace posible probar 2083 comportamientos sin un solo modelo cargado.
+Las flechas solo apuntan hacia adentro. El dominio no conoce React, Electron ni red: recibe puertos (`LlmGenerate`, repositorios) por inyección de dependencias. Ese es el principio que hace posible probar 2090 comportamientos sin un solo modelo cargado.
 
 ## Stack
 

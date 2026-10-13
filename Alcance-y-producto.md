@@ -79,8 +79,9 @@ Los frenos son pruebas del gate (`ui-en-ingles.test.ts`, `tooltips-en-espanol.te
 | v0.8.1 | 2026‑10‑09 | Gamificación (#216): XP por práctica, nivel de jugador, racha diaria con meta de 50 XP, 15 logros y panel «Your journey». |
 | v0.9.0 — Cierre guiado, niveles propios y movimiento | 2026‑10‑12 | Voz neuronal local (Kokoro), juez de escena, frases clave en la franja SCENE, «Teach me» en columna lateral, cierre guiado, «Level 1–5» con archivo del nivel superado, más movimiento, menús nativos en inglés. Se retira la autoevaluación. |
 | v0.9.1 — Voz local estable | 2026‑10‑13 | Kokoro en un Web Worker con WASM (sin competir con Gemma ni cerrar la app), síntesis por oración, muestra de voz por protopersona, Edge‑TTS retirado y runtime de voz empaquetado. |
+| v0.9.2 — IA local sin CDN | 2026‑10‑13 | El motor de Gemma va dentro de la app: tras la primera descarga de modelos, todo funciona sin conexión. Resaltado de escena con nombres con punto. |
 
-Cifras del repositorio al 2026‑10‑13: 194 issues, 57 pull requests, 2083 pruebas en 257 archivos.
+Cifras del repositorio al 2026‑10‑13: 194 issues, 57 pull requests, 2090 pruebas en 259 archivos.
 
 ## Releases
 
@@ -95,7 +96,8 @@ Cifras del repositorio al 2026‑10‑13: 194 issues, 57 pull requests, 2083 pru
 | v0.8.0 | publicada (2026‑09‑29) | Práctica guiada y conversación coherente. |
 | v0.8.1 | publicada (2026‑10‑09) | Gamificación. |
 | v0.9.0 | publicada (2026‑10‑12) | Cierre guiado, niveles propios, juez de escena, voz local Kokoro. |
-| v0.9.1 | **Latest** (2026‑10‑13) | Voz 100 % local y estable; sin servicios de voz en la nube. |
+| v0.9.1 | publicada (2026‑10‑13) | Voz 100 % local y estable; sin servicios de voz en la nube. |
+| v0.9.2 | **Latest** (2026‑10‑13) | IA 100 % local: el motor de Gemma empaquetado, sin CDN. |
 
 Ver [[Release y distribución]] para la mecánica.
 

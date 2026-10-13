@@ -34,7 +34,7 @@ EMMA se desarrolla con un **agente de código (Claude Code) dentro de un arnés*
 | Artefactos en su lugar | `node scripts/artifacts-check.mjs` | los artefactos SDD viven en issues; un `specs/` local parte el registro |
 | Diagramas sincronizados | `node scripts/diagrams-check.mjs` | el lienzo vive fuera del repo; renombrar una función no lo toca |
 | Typecheck | `pnpm typecheck` | vitest no type‑checkea; main/preload usan otro tsconfig |
-| Tests | `pnpm test` | 2083 pruebas en 257 archivos fijan el comportamiento |
+| Tests | `pnpm test` | 2090 pruebas en 259 archivos fijan el comportamiento |
 | Build de producción | `pnpm build` | tree‑shaking y resolución de módulos solo fallan aquí |
 | Smoke de producción | `node scripts/package-smoke.mjs` | v0.1.0 compiló verde y abría en blanco: solo ejecutar el camino empaquetado lo ve |
 
