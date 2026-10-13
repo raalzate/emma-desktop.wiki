@@ -17,7 +17,7 @@ Fuente: `STATUS.md` del repo (lo imprime el hook SessionStart). Solo va lo verif
 | Link‑check de docs | verde |
 | Lint de convenciones | verde (PUREZA, ANY, SECRETO, CONSOLE, ONLY, INCIDENTE) |
 | Artefactos en su lugar | verde (sin `specs/` local) |
-| Diagramas sincronizados | verde (4 vistas BPMN, 87 elementos) |
+| Diagramas sincronizados | verde (4 vistas BPMN, 94 elementos) |
 | Typecheck | verde (app + electron) |
 | Tests | verde — 2083 pruebas en 257 archivos |
 | Build de producción | verde |

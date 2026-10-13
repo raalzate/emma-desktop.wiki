@@ -13,7 +13,7 @@ La arquitectura del producto vive en Processflow Architect (PFA), conectado por 
 
 - Lo que se lee en el lienzo va en **lenguaje de producto**, no en rutas del repo: «Propone 3 respuestas», no `suggest-replies-use-case.ts`.
 - El ancla al código vive **solo** en la instantánea de cada vista (`docs/diagramas/*.json`, campo `codigo` con `ruta/al/archivo.ts:símbolo`).
-- La señal **«diagramas sincronizados»** del gate (`node scripts/diagrams-check.mjs`) falla si una caja no tiene descripción, si habla en rutas, o si su ancla apunta a un archivo o símbolo que ya no existe. Hoy verifica 4 vistas y 87 elementos.
+- La señal **«diagramas sincronizados»** del gate (`node scripts/diagrams-check.mjs`) falla si una caja no tiene descripción, si habla en rutas, o si su ancla apunta a un archivo o símbolo que ya no existe. Hoy verifica 4 vistas y 94 elementos.
 - Regla aprendida (gotcha 2026‑09‑15): al dibujar un flujo se leen los **callers**, no solo el módulo. Un caso de uso dice lo que hace; solo su caller dice cuándo corre, o si no corre nunca. Tres de cuatro vistas describían secuencias que el código no ejecutaba; de ahí nació la señal.
 
 Las cuatro vistas con instantánea se reproducen abajo: el Mermaid sale de `docs/diagramas/*.mmd` y está al día; los PNG son la última exportación y se indica cuál ya no corresponde. Las vistas de onboarding y de simulación/feedback están en [[Flujos agénticos]]; el C4 en [[Arquitectura]].
