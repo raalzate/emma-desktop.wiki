@@ -19,7 +19,7 @@ Fuente: `STATUS.md` del repo (lo imprime el hook SessionStart). Solo va lo verif
 | Artefactos en su lugar | verde (sin `specs/` local) |
 | Diagramas sincronizados | verde (4 vistas BPMN, 87 elementos) |
 | Typecheck | verde (app + electron) |
-| Tests | verde — 1935 pruebas en 233 archivos |
+| Tests | verde — 2083 pruebas en 257 archivos |
 | Build de producción | verde |
 | Smoke de producción | verde en local y release; OMITIDA en CI (sin binario de Electron) |
 

@@ -80,7 +80,7 @@ Los frenos son pruebas del gate (`ui-en-ingles.test.ts`, `tooltips-en-espanol.te
 | v0.9.0 — Cierre guiado, niveles propios y movimiento | 2026‑10‑12 | Voz neuronal local (Kokoro), juez de escena, frases clave en la franja SCENE, «Teach me» en columna lateral, cierre guiado, «Level 1–5» con archivo del nivel superado, más movimiento, menús nativos en inglés. Se retira la autoevaluación. |
 | v0.9.1 — Voz local estable | 2026‑10‑13 | Kokoro en un Web Worker con WASM (sin competir con Gemma ni cerrar la app), síntesis por oración, muestra de voz por protopersona, Edge‑TTS retirado y runtime de voz empaquetado. |
 
-Cifras del repositorio al 2026‑10‑13: 194 issues, 57 pull requests, 1935 pruebas en 233 archivos.
+Cifras del repositorio al 2026‑10‑13: 194 issues, 57 pull requests, 2083 pruebas en 257 archivos.
 
 ## Releases
 

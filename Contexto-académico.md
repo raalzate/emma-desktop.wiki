@@ -44,7 +44,7 @@ Repositorio: https://github.com/raalzate/emma-desktop.
 |---|---|
 | Aplicación inteligente para un problema concreto | Practicar inglés de trabajo sin exponer los errores a nadie: tutora conversacional que corre en el equipo del usuario. |
 | Inteligencia artificial | LLM local (Gemma 4 sobre WebGPU) e híbrido (Gemini/OpenAI/Anthropic), reconocimiento de voz local (Whisper), síntesis de voz, flujos agénticos con validación determinista. Ver [[IA local e híbrida]] y [[Flujos agénticos]]. |
-| Desarrollo de software | Arquitectura por capas + hexagonal, TDD con 1935 pruebas, gate único de calidad, CI y releases firmadas por workflow. Ver [[Arquitectura]] y [[Arnés y proceso de desarrollo]]. |
+| Desarrollo de software | Arquitectura por capas + hexagonal, TDD con 2083 pruebas, gate único de calidad, CI y releases firmadas por workflow. Ver [[Arquitectura]] y [[Arnés y proceso de desarrollo]]. |
 | Interacción humano‑computador | Inmersión 100 % en inglés con andamiaje en español, corrección silenciosa (los errores no interrumpen), voz en los dos sentidos, karaoke por palabra, rediseño visual «Café sereno». Ver [[Alcance y producto]]. |
 | Procesos (línea) | Los flujos del producto están modelados en BPMN y sincronizados con el código por una señal del gate. Ver [[Diagramas BPMN]]. |
 | Plataformas (línea) | App de escritorio multiplataforma (macOS, Windows, Linux), local‑first, sin servidor. |
