@@ -65,4 +65,4 @@ Hoy sin certificado: firma **ad‑hoc** en macOS (Apple Silicon exige al menos e
 
 ## Vitrina pública
 
-https://raalzate.github.io/emma-desktop/ — sitio estático en `site/` con capturas reales de la app (al día con v0.8.1; describe la versión descargable y se recaptura con el próximo release), explicación del ciclo de una sesión, el principio local‑first y botones de descarga que la API de GitHub reescribe con el instalador de cada plataforma (sin red caen a `/releases/latest`).
+https://raalzate.github.io/emma-desktop/ — sitio estático en `site/` con capturas reales de la app (al día con v0.9.1, PR #254; describe la versión descargable y se recaptura con el próximo release), explicación del ciclo de una sesión, el principio local‑first y botones de descarga que la API de GitHub reescribe con el instalador de cada plataforma (sin red caen a `/releases/latest`).

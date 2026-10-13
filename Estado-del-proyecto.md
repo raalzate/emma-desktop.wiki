@@ -7,7 +7,7 @@ Fuente: `STATUS.md` del repo (lo imprime el hook SessionStart). Solo va lo verif
 - **Forja:** https://github.com/raalzate/emma-desktop — `main` protegida (PR + check `gate`, aplica a admins)
 - **Último release publicado:** **v0.9.1** (2026‑10‑13, **Latest**, 3 instaladores): voz 100 % local. Kokoro corre en un Web Worker con WASM fp32 (#245): en WebGPU competía con Gemma (2–16 s al primer sonido y un cierre inesperado de la app). Síntesis por oración y main registra `render-process-gone` / `child-process-gone`. Verificado en la app real con el perfil del usuario y Gemma cargada: Kokoro en 10/10 reproducciones sin cierres, primer sonido 0,5–8,4 s (mediana ~3 s), 0,25 s con caché. Muestra de voz por protopersona en Settings (#246). Edge‑TTS retirado (#247; Microsoft responde 403 desde ~2026‑10‑10): la cadena es Kokoro ⇒ Web Speech y el runtime WASM de onnxruntime va empaquetado en `app://-/ort/` (0 requests a jsdelivr, verificado por CDP).
 - **Releases anteriores publicadas:** v0.9.0 (2026‑10‑12), v0.8.1 (2026‑10‑09), v0.8.0, v0.7.0 y v0.6.0 (2026‑09‑29), v0.2.1 y v0.2.0. v0.1.0 quedó retirada de hecho (dmg roto) y v0.1.1 sigue en **borrador**. Publicar un borrador sigue siendo gesto del humano.
-- **Vitrina:** https://raalzate.github.io/emma-desktop/ — capturas al día con v0.8.1; describe la versión descargable y se recaptura con el próximo release.
+- **Vitrina:** https://raalzate.github.io/emma-desktop/ — capturas al día con v0.9.1 (PR #254, datos de ejemplo ficticios); describe la versión descargable y se recaptura con el próximo release.
 
 ## Señales del gate
 
