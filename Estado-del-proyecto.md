@@ -17,7 +17,7 @@ Fuente: `STATUS.md` del repo (lo imprime el hook SessionStart). Solo va lo verif
 | Link‑check de docs | verde |
 | Lint de convenciones | verde (PUREZA, ANY, SECRETO, CONSOLE, ONLY, INCIDENTE) |
 | Artefactos en su lugar | verde (sin `specs/` local) |
-| Diagramas sincronizados | verde (4 vistas BPMN, 94 elementos) |
+| Diagramas sincronizados | verde (5 vistas BPMN, 147 elementos) |
 | Typecheck | verde (app + electron) |
 | Tests | verde — 2083 pruebas en 257 archivos |
 | Build de producción | verde |
@@ -52,7 +52,7 @@ Los milestones v0.8.0 y v0.9.0 siguen abiertos con issues pendientes aunque sus 
 
 - **Gemma todavía carga desde un CDN (#248, milestone v0.9.2):** el motor `@litert-lm/core` se pide a jsdelivr. Es la última dependencia de red del modo local, después de que v0.9.1 empaquetara el runtime de la voz.
 - **Kokoro en WASM de un hilo:** RTF 1,6–1,9 (más tiempo de cómputo que de audio); con hilos (COOP/COEP, `crossOriginIsolated`) bajaría a ~0,5. La síntesis por oración disimula la espera, pero no la elimina.
-- **Lienzos de PFA pendientes (#203 y #213):** «Turno de chat», «Voz y pronunciación», «Ruta y progresión» y «Simulación y feedback» describen el flujo anterior en Processflow Architect (la app no estaba conectada). Las instantáneas de `docs/diagramas/` sí están al día y pasan la señal del gate.
+- **Lienzos de PFA:** regenerados el 2026‑10‑10 en cuatro proyectos «EMMA ·» (#203 y #213, cerradas con el PR #227). Falta llevar al lienzo lo del 2026‑10‑12: el juez de escena en «Turno de chat» y el carril «Voz de Emma» en «Voz y pronunciación» (las instantáneas ya lo tienen).
 - **Sin probar a mano:** los instaladores de Windows y Linux de v0.9.1, y Whisper con el WASM empaquetado (requiere micrófono; la configuración está fijada por test).
 - **Cobertura sin umbral:** `vitest.config.ts` no exige mínimo; el Artículo 1 (TDD) sigue REVIEW.
 - **Smoke no corre en el gate de CI** (omitido ≠ pasó); cubre el gate local y el workflow de release.
