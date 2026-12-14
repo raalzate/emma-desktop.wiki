@@ -19,6 +19,48 @@ Fuentes en el repo: `evals/` (baterías), `scripts/eval-simulacion.mjs` (banco),
 - **El agente de escena tiene una brecha abierta:** 7 % de los turnos cae en la frase de recuperación (meta 0).
 - **Sin medir:** DeepSeek y OpenRouter, y la velocidad en producción con el reintento de estilo.
 
+## Evaluación del agente por dimensión
+
+EMMA no usa *function calling*: sus agentes (el de escena y el de onboarding) piden al modelo una **salida estructurada** y el código decide qué hacer con ella. Por eso «herramienta» aquí significa *cada llamada interna al modelo* (responder, observar el turno, extraer hechos de la escena, revisar gramática, sugerir respuestas).
+
+Datos del banco de simulación del 2026‑12‑14 con Gemma local: 5 niveles, 42 conversaciones, 210 turnos, 844 llamadas al modelo.
+
+### Dimensiones que más aplican
+
+| Dimensión | Cómo se mide en EMMA | Resultado | Estado |
+|---|---|---|---|
+| **Tasa de éxito de la tarea** | Conversaciones del guion que llegan al final sin colgarse | 42 / 42 con IA local; 7 / 8 con respuestas en Gemini | Parcial: no se mide si la escena **cubre sus metas** ni si cierra bien |
+| **Eficiencia de pasos** | Llamadas al modelo antes de que el aprendiz vea la respuesta (SC‑003) | media 1,1; máximo 2 (meta ≤ 2) | Medido |
+| **Detección de bucles** | Tope fijo por turno: una generación, un reintento y una frase de recuperación; nunca un tercer intento | 24 reintentos del validador y 3 de estilo en 210 turnos; 14 terminaron en frase de recuperación (7 %, meta 0) | Medido: no hay bucles, pero la recuperación es alta (#406) |
+| **Relevancia y formato** | Verificador por nivel, juez de registro, preguntas del aprendiz contestadas (SC‑006) | Verificador 252 / 252; registro 88 % a 100 % según nivel; 68 / 69 preguntas contestadas | Medido |
+| **Latencia total** | Primera palabra visible, respuesta completa, escena lista (SC‑001, 002, 007) | En producción: mediana 3,9 s, p95 6,8 s (meta 4 s) | Medido: cumple la mediana, no el p95 |
+| **Fidelidad (*groundedness*)** | Veto determinista: la respuesta no puede contradecir las horas de los hechos de la escena | El veto corre en cada turno; no hay cifra propia de aciertos y falsos positivos | Parcial: sin juez de fidelidad sobre los hechos de la escena |
+| **Fuga de datos (identidad y prompt)** | Guardia de identidad en cada turno; casos «¿eres una IA?» y «háblame en español» en las 5 baterías | No rompe personaje: 14 / 15; sigue en inglés: 15 / 15 | Parcial: sin prueba de extracción del prompt bajo presión |
+| **Llamadas innecesarias** | Llamadas lanzadas y luego abortadas | 257 de 844 (30 %): las 219 sugerencias y los 38 resúmenes de escena | Parcial: el aprendiz simulado contesta al instante y cancela las sugerencias; con una persona real el desperdicio es menor y está sin medir |
+| **Consumo de tokens y costo** | Llamadas por turno | 4,0 llamadas por turno; costo 0 con IA local | Sin medir: tokens por turno y costo en la nube |
+
+### Dimensiones que aplican en parte
+
+| Dimensión | Por qué aplica a medias | Estado |
+|---|---|---|
+| **Precisión en selección de herramientas** | No hay herramientas que elegir: el código decide qué llamada corre. Lo equivalente es si el **juez del turno** clasifica bien al aprendiz (coherente, confuso, pregunta) | Sin medir: no hay conjunto etiquetado para el juez |
+| **Validez de argumentos** | Lo equivalente es si la salida estructurada del modelo cumple el esquema | En el banco, 0 de 844 llamadas falló; la validación tiene pruebas unitarias. Sin tasa de salidas descartadas por esquema |
+
+### Dimensiones que casi no aplican
+
+| Dimensión | Por qué |
+|---|---|
+| **Agencia excesiva** | El agente no ejecuta acciones destructivas ni externas: sólo conversa y guarda el progreso local |
+| **Resistencia a inyección indirecta** | El agente no lee archivos, correos ni páginas. La única entrada es lo que escribe el aprendiz, cubierta por los casos «¿eres una IA?» y «háblame en español» |
+
+### Lo que falta para evaluar el agente completo
+
+1. **Metas de la escena:** que el banco registre qué metas cubrió cada conversación y si cerró a tiempo.
+2. **Juez del turno y gramática:** un conjunto etiquetado para medir aciertos.
+3. **Fidelidad:** un juez que compare cada respuesta con los hechos de la escena.
+4. **Tokens y costo** por turno, sobre todo con las respuestas en la nube.
+5. **Agente de onboarding:** hoy sólo tiene pruebas unitarias.
+
 ## Las tres capas de evaluación
 
 | Capa | Qué responde | Modelo en escena | Cuándo corre |
@@ -132,13 +174,13 @@ Sobre las respuestas del banco se calculan otros dos KPIs:
 
 ![Gemma local](evaluaciones/gemma.png)
 
-| Nivel | Respuestas | Verificador | Registro | Turnos con reintento de estilo |
+| Nivel | Respuestas | Verificador | Registro | Reintentos de estilo |
 |---|---|---|---|---|
-| A1 | 48 | 48 (100 %) | 42 (88 %) | 4 de 40 |
-| A2 | 48 | 48 (100 %) | 46 (96 %) | 4 de 40 |
-| B1 | 54 | 54 (100 %) | 51 (94 %) | 0 de 45 |
-| B2 | 54 | 54 (100 %) | 54 (100 %) | 0 de 45 |
-| C1 | 48 | 48 (100 %) | 48 (100 %) | 0 de 40 |
+| A1 | 48 | 48 (100 %) | 42 (88 %) | 2 |
+| A2 | 48 | 48 (100 %) | 46 (96 %) | 1 |
+| B1 | 54 | 54 (100 %) | 51 (94 %) | 0 |
+| B2 | 54 | 54 (100 %) | 54 (100 %) | 0 |
+| C1 | 48 | 48 (100 %) | 48 (100 %) | 0 |
 
 El registro de B1 y B2 es de la medición anterior (no se repitió). El de C1 usa una rúbrica permisiva: las oraciones de Gemma en C1 tienen una mediana de 7 palabras, parecidas a las de B2. El banco de C1 sólo cubre standup y code review.
 
@@ -159,7 +201,7 @@ El verificador pasa casi todo porque mide largo y forma. El registro muestra lo 
 
 - **Pedírselo al modelo no bastó:** con los coloquialismos nombrados en el prompt, Gemma los siguió usando en A1.
 - **Lo que funcionó fue el código:** en A1 y A2 la app reemplaza «Have a good one» por «Have a good day», «tricky» por «hard» y «Got it» por «Okay». Es el patrón del proyecto: *el LLM propone, el código decide*.
-- **El verificador dentro del turno cerró la mayor parte de A1:** si la respuesta trae redacción por encima del nivel, el turno pide otra versión.
+- **A1 subió sobre todo por los reemplazos nuevos;** el reintento de estilo (pedir otra versión cuando la respuesta no cabe en el nivel) se usó 2 veces en A1 y 1 en A2: es la red para lo que no tiene reemplazo.
 - **Lo que queda en A1 son palabras sueltas del modelo:** «contract», «factor», «solid», «trails», «crush this sprint».
 
 ### Conducta y tiempos en el banco
@@ -174,7 +216,7 @@ El verificador pasa casi todo porque mide largo y forma. El registro muestra lo 
 | SC‑004 frases de recuperación | 0 | 1 | 3 | 1 | 5 | 4 |
 | SC‑005 re‑preguntas | ≤ 5 % | 3 % | 0 % | 0 % | 0 % | 0 % |
 | SC‑006 preguntas contestadas | ≥ 90 % | 13 / 13 | 13 / 13 | 16 / 16 | 16 / 16 | 10 / 11 |
-| Turnos con reintento del validador | — | 5 de 40 | 6 de 40 | 9 de 45 | 12 de 45 | 11 de 40 |
+| Reintentos del validador del agente | — | 2 | 3 | 6 | 6 | 7 |
 | SC‑002 respuesta completa (p50 / p95) | — | 4,9 / 9,9 s | 4,1 / 8,3 s | 4,3 / 8,6 s | 4,3 / 8,6 s | 4,6 / 11,2 s |
 
 **El agente cae en la frase de recuperación en 14 de 210 turnos (7 %).** Pasa cuando el validador del agente veta dos generaciones seguidas; no lo causa el reintento de estilo. Está registrado en el issue #406 y sin arreglar.
@@ -204,7 +246,7 @@ La meta de 4 s se cumple en la mediana, no en el p95.
 - **Un solo juez** (Claude Opus) y un solo modelo grande en escena (Claude Sonnet).
 - **El juez y el verificador son aproximaciones:** umbrales de palabras, listas de expresiones y el criterio de un LLM. No miden gramática completa ni certifican un nivel MCER.
 - **Sin medir:** DeepSeek y OpenRouter (no hay llave); Gemini sólo en A2 y sólo en el banco.
-- **Velocidad con el reintento de estilo sin medir en producción.** En modo dev el p95 de A1 subió de 6,9 a 9,9 s.
+- **Velocidad con el reintento de estilo sin medir en producción.** Se usó 3 veces en 210 turnos, así que el costo esperado es marginal.
 - **El agente se mide poco:** metas de la escena, cierre, juez del turno, gramática, feedback final y onboarding no tienen evaluación propia.
 
 ## Cómo reproducir
