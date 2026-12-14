@@ -9,6 +9,7 @@
 - [[Arquitectura]]
 - [[IA local e híbrida]]
 - [[Flujos agénticos]]
+- [[Evaluaciones de IA]]
 - [[Diagramas BPMN]]
 
 **Proceso**
