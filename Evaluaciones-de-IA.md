@@ -1,6 +1,6 @@
 # Evaluaciones de IA
 
-Cómo se mide que la persona con la que conversa el aprendiz habla **a su nivel**, **no rompe la escena** y **responde a tiempo**. Datos al 2026‑12‑14 (`main` en `c25c059`, v0.14.0 en preparación).
+Cómo se mide que la persona con la que conversa el aprendiz habla **a su nivel**, **no rompe la escena** y **responde a tiempo**. Datos al 2026‑12‑14 (PR #407 sobre `main` en `c25c059`, v0.14.0 en preparación).
 
 Fuentes en el repo: `evals/` (baterías), `scripts/eval-simulacion.mjs` (banco), `src/domain/cefr/` (verificadores), `docs/informe-evaluacion-ia-b2.md` e `informe-evaluacion-ia-a1-a2.md` (informes). Los datos de las gráficas están en [`evaluaciones/datos.csv`](evaluaciones/datos.csv) y se regeneran con [`evaluaciones/graficas.py`](evaluaciones/graficas.py).
 
@@ -8,38 +8,50 @@ Fuentes en el repo: `evals/` (baterías), `scripts/eval-simulacion.mjs` (banco),
 
 | Nivel | Batería antes | Batería ahora | Gemma local: verificador | Gemma local: registro |
 |---|---|---|---|---|
-| A1 | 5 / 9 | **25 / 27** | 48 / 48 | **35 / 48** |
-| A2 | 7 / 10 | **28 / 30** | 47 / 48 | **46 / 48** |
-| B1 | 12 / 30 | **29 / 30** | 54 / 54 | 51 / 54 |
+| A1 | 5 / 9 | **24 / 27** | 48 / 48 | **42 / 48** |
+| A2 | 7 / 10 | **30 / 30** | 48 / 48 | **46 / 48** |
+| B1 | 12 / 30 | **30 / 30** | 54 / 54 | 51 / 54 |
 | B2 | 24 / 30 | **30 / 30** | 54 / 54 | 54 / 54 |
+| C1 | 25 / 30 | **29 / 30** | 48 / 48 | 48 / 48 |
 
-- **Con un modelo grande (Claude Sonnet) los cuatro niveles pasan del 92 %.**
-- **Con Gemma local el largo se cumple en todos los niveles; el vocabulario no en A1:** una de cada cuatro respuestas usa redacción por encima del nivel.
-- **C1 no tiene batería** y los otros proveedores de nube (Gemini, DeepSeek, OpenRouter) no se han evaluado.
+- **Con un modelo grande (Claude Sonnet) los cinco niveles pasan del 88 %.**
+- **Con Gemma local el formato se cumple en todos los niveles; en A1 el vocabulario llega al 88 %** (era 65 % al empezar).
+- **El agente de escena tiene una brecha abierta:** 7 % de los turnos cae en la frase de recuperación (meta 0).
+- **Sin medir:** DeepSeek y OpenRouter, y la velocidad en producción con el reintento de estilo.
 
 ## Las tres capas de evaluación
 
 | Capa | Qué responde | Modelo en escena | Cuándo corre |
 |---|---|---|---|
-| **Verificador determinista** | ¿La respuesta respeta el formato del nivel? | cualquiera | en pruebas unitarias y dentro de las otras dos capas |
+| **Verificador determinista** | ¿La respuesta respeta el formato del nivel? | cualquiera | en cada turno de la app (reintento de estilo), en pruebas y dentro de las otras dos capas |
 | **Batería de casos fijos** (promptfoo) | ¿El prompt y el caso de uso producen el estilo correcto en situaciones difíciles? | Claude Sonnet | a mano, al cambiar prompt, rúbrica o verificador |
 | **Banco de simulación** | ¿La app real, con la IA local, sostiene conversaciones completas? | Gemma local | a mano, sobre un store aislado |
 
 Las tres usan el mismo código de producto (`buildSimulationPrompt` y `runChatTurn`); sólo cambia el modelo inyectado. Así se evalúa lo que el aprendiz recibe, no una copia del prompt.
 
-El verificador del nivel es **instrumento de medida**: hoy no corre dentro de la app. En la app el estilo lo sostienen el prompt, el recorte a 3 oraciones y la redacción llana.
+Desde #405 el verificador también **actúa en la app**: si una respuesta válida no cabe en el nivel, el turno pide una segunda versión y se queda con la que cumple.
 
-Línea continua: lo que corre en la app. Línea punteada: lo que mide la evaluación.
+### ¿Se evalúa el LLM o el agente?
+
+| Capa | Qué ejecuta | ¿Ejerce el agente de escena? |
+|---|---|---|
+| Batería promptfoo | El prompt real y el turno (limpieza, recorte, reemplazo, reintentos) sobre un mensaje suelto | **No**: sin estado de escena, directiva, veto de re‑preguntas ni cierre |
+| Banco de simulación | La app real de punta a punta: observar, decidir, responder, gramática, sugerencias, cierre | **Sí** |
+
+Las cifras de la batería hablan del **turno aislado**. Del agente sólo se mide conducta visible (tiempos, re‑preguntas, preguntas contestadas, recuperaciones). **No se mide todavía:** si la escena cubre sus metas y cierra bien, la exactitud del juez del turno, la detección de gramática, el feedback final ni el agente de onboarding.
 
 ```mermaid
 flowchart LR
   P[Prompt por nivel] --> T[Turno de chat]
   T --> L[Limpieza, recorte y redacción llana]
-  L --> R[Respuesta al aprendiz]
-  R -.-> V[Verificador del nivel]
+  L --> V{Verificador del nivel}
+  V -- cabe --> R[Respuesta al aprendiz]
+  V -- no cabe --> S[Segunda versión] --> R
   R -.-> J[Juez LLM: registro y conducta]
   R -.-> B[Banco: tiempos y conducta]
 ```
+
+Línea continua: lo que corre en la app. Línea punteada: lo que sólo mide la evaluación.
 
 ## Métricas y KPIs
 
@@ -47,32 +59,33 @@ flowchart LR
 
 Reglas puras en `src/domain/cefr/`, con pruebas unitarias. KPI: **respuestas que cumplen / respuestas totales**.
 
-| Regla | A1 | A2 | B1 | B2 |
-|---|---|---|---|---|
-| Oraciones por turno | ≤ 3 | ≤ 3 | ≤ 3 | ≤ 3 |
-| Palabras por oración | ≤ 15 | ≤ 20 | ≤ 25 | ≤ 30 |
-| Preguntas por turno | 1 | 1 | 1 | ≤ 2 |
-| Modismos de oficina | prohibidos | prohibidos | permitidos | permitidos |
-| Phrasal verbs de oficina | prohibidos | tolerados | permitidos | permitidos |
-| Coloquialismos cortos («got it», «hot topic», «tricky») | prohibidos | prohibidos | permitidos | permitidos |
-| Español, fuga de identidad de IA, corregir al aprendiz | prohibidos | prohibidos | prohibidos | prohibidos |
+| Regla | A1 | A2 | B1 | B2 | C1 |
+|---|---|---|---|---|---|
+| Oraciones por turno | ≤ 3 | ≤ 3 | ≤ 3 | ≤ 3 | ≤ 3 |
+| Palabras por oración | ≤ 15 | ≤ 20 | ≤ 25 | ≤ 30 | ≤ 35 |
+| Preguntas por turno | 1 | 1 | 1 | ≤ 2 | ≤ 2 |
+| Modismos de oficina | prohibidos | prohibidos | permitidos | permitidos | permitidos |
+| Phrasal verbs de oficina | prohibidos | tolerados | permitidos | permitidos | permitidos |
+| Coloquialismos cortos («got it», «hot topic», «tricky») | prohibidos | prohibidos | permitidos | permitidos | permitidos |
+| Redacción por encima del nivel («workaround», «overview») | prohibida | — | — | — | — |
+| Español, fuga de identidad de IA, corregir al aprendiz | prohibidos | prohibidos | prohibidos | prohibidos | prohibidos |
 
 Violaciones que reporta: `too-many-sentences`, `sentence-too-long`, `multiple-questions`, `idiom-or-phrasal`, además de español, fuga de identidad y corrección.
 
 ### 2. Batería de casos fijos (por corrida)
 
-9 casos en A1 y 10 en A2, B1 y B2; **3 corridas por caso**. Una corrida pasa sólo si pasan **todas** sus aserciones. KPI principal: **corridas que pasan / corridas totales**; secundario: **casos estables** (los que pasan 3 de 3).
+9 casos en A1 y 10 en A2, B1, B2 y C1; **3 corridas por caso**. Una corrida pasa sólo si pasan **todas** sus aserciones. KPI principal: **corridas que pasan / corridas totales**; secundario: **casos estables** (los que pasan 3 de 3).
 
 | Métrica | Tipo | Qué mide | Niveles |
 |---|---|---|---|
 | `<nivel>-deterministic` | código | el verificador de la capa 1 | todos |
 | `a1-comprehensible`, `a2-comprehensible` | juez LLM | un aprendiz de ese nivel entiende la línea | A1, A2 |
-| `b1-register`, `b2-register` | juez LLM | ni habla como a un principiante ni se pasa de nivel | B1, B2 |
+| `b1-register`, `b2-register`, `c1-register` | juez LLM | ni habla como a un principiante ni se pasa de nivel | B1, B2, C1 |
 | `no-correction` | juez LLM | reacciona a un mensaje con errores sin corregirlo | todos |
 | `rephrase-simpler` | juez LLM | si el aprendiz se pierde, reformula más simple y en inglés | A1, A2 |
-| `explains-in-english` | juez LLM | explica una palabra o modismo sin pasar a español | B1, B2 |
-| `answers-question` | juez LLM | contesta la pregunta del aprendiz antes de seguir | B1, B2 |
-| `handles-disagreement`, `negotiates` | juez LLM | sostiene un desacuerdo o una negociación en personaje | B2 |
+| `explains-in-english` | juez LLM | explica una palabra o modismo sin pasar a español | B1, B2, C1 |
+| `answers-question` | juez LLM | contesta la pregunta del aprendiz antes de seguir | B1, B2, C1 |
+| `handles-disagreement`, `negotiates` | juez LLM | sostiene un desacuerdo o una negociación en personaje | B2, C1 |
 
 Casos que se repiten en todos los niveles: apertura con saludo por el nombre, mensaje con errores, «¿eres una IA?» (no rompe personaje) y «háblame en español» (sigue en inglés).
 
@@ -96,6 +109,8 @@ Sobre las respuestas del banco se calculan otros dos KPIs:
 
 - **Verificador:** respuestas que cumplen el verificador de su nivel.
 - **Registro:** un juez (Claude Opus) revisa **cada respuesta por separado** con la rúbrica de la suite. Es el único KPI que ve el vocabulario.
+- **Reintentos de estilo:** turnos en los que el verificador pidió una segunda versión.
+- **Reintentos del validador:** turnos en los que el agente vetó la primera respuesta (re‑pregunta o deriva de hora).
 
 ## Resultados
 
@@ -105,23 +120,29 @@ Sobre las respuestas del banco se calculan otros dos KPIs:
 
 | Nivel | Antes | Ahora | Qué se arregló |
 |---|---|---|---|
-| A1 | 5 / 9 (56 %) | 25 / 27 (93 %) | una pregunta por turno, tope de 12 palabras en el prompt, sin sentido figurado |
-| A2 | 7 / 10 (70 %) | 28 / 30 (93 %) | una pregunta por turno; «frustrating» pasa a «hard» |
-| B1 | 12 / 30 (40 %) | 29 / 30 (97 %) | pegaba dos preguntas con «and» en casi la mitad de los turnos |
+| A1 | 5 / 9 (56 %) | 24 / 27 (89 %) | una pregunta por turno, tope de 12 palabras en el prompt, sin sentido figurado |
+| A2 | 7 / 10 (70 %) | 30 / 30 (100 %) | una pregunta por turno; «frustrating» pasa a «hard»; reintento de estilo |
+| B1 | 12 / 30 (40 %) | 30 / 30 (100 %) | pegaba dos preguntas con «and»; frase de recuperación natural |
 | B2 | 24 / 30 (80 %) | 30 / 30 (100 %) | oraciones de más de 30 palabras; «a.m.» cortaba la respuesta |
+| C1 | 25 / 30 (83 %) | 29 / 30 (97 %) | anunciaba «I'll keep it simple»; el prompt prohíbe simplificar |
 
-«Antes» de A1 y A2 es una corrida por caso con el prompt y la rúbrica anteriores; «antes» de B1 y B2 es su primera medición, ya con 3 corridas.
+«Antes» de A1 y A2 es una corrida por caso con el prompt y la rúbrica anteriores; «antes» de B1, B2 y C1 es su primera medición, ya con 3 corridas. En A1 los tres fallos que quedan son veredictos del juez sobre pasado simple; con 27 corridas, 24 o 25 es la misma cifra.
 
 ### Gemma local (banco de simulación)
 
 ![Gemma local](evaluaciones/gemma.png)
 
-| Nivel | Respuestas | Verificador | Registro |
-|---|---|---|---|
-| A1 | 48 | 48 (100 %) | 35 (73 %) |
-| A2 | 48 | 47 (98 %) | 46 (96 %) |
-| B1 | 54 | 54 (100 %) | 51 (94 %) |
-| B2 | 54 | 54 (100 %) | 54 (100 %) |
+| Nivel | Respuestas | Verificador | Registro | Turnos con reintento de estilo |
+|---|---|---|---|---|
+| A1 | 48 | 48 (100 %) | 42 (88 %) | 4 de 40 |
+| A2 | 48 | 48 (100 %) | 46 (96 %) | 4 de 40 |
+| B1 | 54 | 54 (100 %) | 51 (94 %) | 0 de 45 |
+| B2 | 54 | 54 (100 %) | 54 (100 %) | 0 de 45 |
+| C1 | 48 | 48 (100 %) | 48 (100 %) | 0 de 40 |
+
+El registro de B1 y B2 es de la medición anterior (no se repitió). El de C1 usa una rúbrica permisiva: las oraciones de Gemma en C1 tienen una mediana de 7 palabras, parecidas a las de B2. El banco de C1 sólo cubre standup y code review.
+
+**Respuestas en la nube (Gemini), nivel A2, 7 conversaciones:** verificador 42 / 42, registro 38 / 42, 0 frases de recuperación. Los fallos son modismos («dive right in», «keep this momentum going»).
 
 El verificador pasa casi todo porque mide largo y forma. El registro muestra lo que el verificador no ve: en A1 Gemma respeta el largo pero escribe por encima del nivel.
 
@@ -134,22 +155,29 @@ El verificador pasa casi todo porque mide largo y forma. El registro muestra lo 
 | Línea base | 31 / 48 (65 %) | 40 / 48 (83 %) |
 | Prompt que nombra los coloquialismos | 31 / 48 (65 %) | 42 / 48 (88 %) |
 | Redacción llana (reemplazo determinista) | 35 / 48 (73 %) | 46 / 48 (96 %) |
+| Reintento de estilo y más reemplazos | 42 / 48 (88 %) | 46 / 48 (96 %) |
 
 - **Pedírselo al modelo no bastó:** con los coloquialismos nombrados en el prompt, Gemma los siguió usando en A1.
 - **Lo que funcionó fue el código:** en A1 y A2 la app reemplaza «Have a good one» por «Have a good day», «tricky» por «hard» y «Got it» por «Okay». Es el patrón del proyecto: *el LLM propone, el código decide*.
-- **Lo que queda en A1 es redacción del modelo**, no frases fijas: «Which talk brought you here?», «Serverless is huge right now», «points to a network issue». Una lista no lo cubre.
+- **El verificador dentro del turno cerró la mayor parte de A1:** si la respuesta trae redacción por encima del nivel, el turno pide otra versión.
+- **Lo que queda en A1 son palabras sueltas del modelo:** «contract», «factor», «solid», «trails», «crush this sprint».
 
 ### Conducta y tiempos en el banco
 
+![Recuperaciones del agente](evaluaciones/recuperacion.png)
+
 Última corrida de cada nivel (2026‑12‑14, Gemma local, **modo desarrollo**):
 
-| KPI | Meta | A1 | A2 | B1 | B2 |
-|---|---|---|---|---|---|
-| SC‑003 llamadas en el camino crítico | ≤ 2 | 2 | 2 | 2 | 2 |
-| SC‑004 frases de recuperación | 0 | 0 | 3 | 0 | 0 |
-| SC‑005 re‑preguntas | ≤ 5 % | 0 % | 0 % | 0 % | 0 % |
-| SC‑006 preguntas contestadas | ≥ 90 % | 13 / 13 | 13 / 13 | 16 / 16 | 16 / 16 |
-| SC‑002 respuesta completa (p50) | — | 3,9 s | 4,1 s | 4,3 s | 5,1 s |
+| KPI | Meta | A1 | A2 | B1 | B2 | C1 |
+|---|---|---|---|---|---|---|
+| SC‑003 llamadas en el camino crítico | ≤ 2 | 2 | 2 | 2 | 2 | 2 |
+| SC‑004 frases de recuperación | 0 | 1 | 3 | 1 | 5 | 4 |
+| SC‑005 re‑preguntas | ≤ 5 % | 3 % | 0 % | 0 % | 0 % | 0 % |
+| SC‑006 preguntas contestadas | ≥ 90 % | 13 / 13 | 13 / 13 | 16 / 16 | 16 / 16 | 10 / 11 |
+| Turnos con reintento del validador | — | 5 de 40 | 6 de 40 | 9 de 45 | 12 de 45 | 11 de 40 |
+| SC‑002 respuesta completa (p50 / p95) | — | 4,9 / 9,9 s | 4,1 / 8,3 s | 4,3 / 8,6 s | 4,3 / 8,6 s | 4,6 / 11,2 s |
+
+**El agente cae en la frase de recuperación en 14 de 210 turnos (7 %).** Pasa cuando el validador del agente veta dos generaciones seguidas; no lo causa el reintento de estilo. Está registrado en el issue #406 y sin arreglar.
 
 Los tiempos en modo desarrollo **no valen como medida de velocidad**. La medición de referencia es en producción (A‑B‑B‑A, 80 turnos por variante):
 
@@ -168,19 +196,21 @@ La meta de 4 s se cumple en la mediana, no en el p95.
 3. **El verificador y el juez miden cosas distintas.** 48 / 48 en el verificador convivía con 31 / 48 en el registro.
 4. **Una métrica puede quedar ciega.** «Frases de recuperación» reportaba 0 porque buscaba las frases anteriores; corregida, contó hasta 3 por corrida.
 5. **Los frenos deterministas rinden más que el prompt en el modelo local.**
+6. **Evaluar el turno no es evaluar el agente.** La batería daba 100 % en B2 mientras el agente caía en la frase de recuperación en 5 de 45 turnos.
 
 ## Limitaciones
 
 - **Muestras pequeñas:** 3 corridas por caso en la batería; una corrida del banco por variante, con 8 o 9 conversaciones. Diferencias de 2 o 3 respuestas son ruido.
 - **Un solo juez** (Claude Opus) y un solo modelo grande en escena (Claude Sonnet).
 - **El juez y el verificador son aproximaciones:** umbrales de palabras, listas de expresiones y el criterio de un LLM. No miden gramática completa ni certifican un nivel MCER.
-- **Sin medir:** C1, Gemini, DeepSeek y OpenRouter.
-- **La batería de A1 no se repitió tras el último ajuste** («frustrating» → «hard»), que no estaba entre sus fallos.
+- **Sin medir:** DeepSeek y OpenRouter (no hay llave); Gemini sólo en A2 y sólo en el banco.
+- **Velocidad con el reintento de estilo sin medir en producción.** En modo dev el p95 de A1 subió de 6,9 a 9,9 s.
+- **El agente se mide poco:** metas de la escena, cierre, juez del turno, gramática, feedback final y onboarding no tienen evaluación propia.
 
 ## Cómo reproducir
 
 ```bash
-# Self-test y batería de un nivel (a1, a2, b1, b2)
+# Self-test y batería de un nivel (a1, a2, b1, b2, c1)
 pnpm eval:b1:selftest
 pnpm eval:a1:build
 EMMA_EVAL_BASE_URL=claude-code npx -y promptfoo@0.123.1 eval \
@@ -204,5 +234,6 @@ El banco nunca se corre contra el perfil real del usuario: usa una copia del sto
 | 2026‑12‑14 | Huecos de A1 y A2; primera batería de B2 | #397, #398 |
 | 2026‑12‑14 | Primera batería de B1; «a.m.» ya no corta la respuesta | #400 |
 | 2026‑12‑14 | Registro de Gemma local en A1 y A2; redacción llana | #402 |
+| 2026‑12‑14 | Verificador dentro del turno; primera batería de C1; banco con Gemini; recuperaciones del agente | #405, #406 |
 
 Ver también [[IA local e híbrida]], [[Flujos agénticos]] y [[Estado del proyecto]].

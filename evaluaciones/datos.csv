@@ -1,23 +1,34 @@
 grafica,nivel,serie,pasan,total,fecha,fuente
 bateria,A1,Antes,5,9,2026-12-14,promptfoo 1 corrida por caso (prompt y rúbrica anteriores)
-bateria,A1,Ahora,25,27,2026-12-14,promptfoo 3 corridas por caso
+bateria,A1,Ahora,24,27,2026-12-14,promptfoo 3 corridas por caso
 bateria,A2,Antes,7,10,2026-12-14,promptfoo 1 corrida por caso (prompt y rúbrica anteriores)
-bateria,A2,Ahora,28,30,2026-12-14,promptfoo 3 corridas por caso
+bateria,A2,Ahora,30,30,2026-12-14,promptfoo 3 corridas por caso
 bateria,B1,Antes,12,30,2026-12-14,promptfoo 3 corridas por caso (primera medición)
-bateria,B1,Ahora,29,30,2026-12-14,promptfoo 3 corridas por caso
+bateria,B1,Ahora,30,30,2026-12-14,promptfoo 3 corridas por caso
 bateria,B2,Antes,24,30,2026-12-14,promptfoo 3 corridas por caso (primera medición)
 bateria,B2,Ahora,30,30,2026-12-14,promptfoo 3 corridas por caso
+bateria,C1,Antes,25,30,2026-12-14,promptfoo 3 corridas por caso (primera medición)
+bateria,C1,Ahora,29,30,2026-12-14,promptfoo 3 corridas por caso
 gemma,A1,Verificador,48,48,2026-12-14,banco de simulación 8 conversaciones
-gemma,A1,Registro,35,48,2026-12-14,juez Opus por respuesta
-gemma,A2,Verificador,47,48,2026-12-14,banco de simulación 8 conversaciones
+gemma,A1,Registro,42,48,2026-12-14,juez Opus por respuesta
+gemma,A2,Verificador,48,48,2026-12-14,banco de simulación 8 conversaciones
 gemma,A2,Registro,46,48,2026-12-14,juez Opus por respuesta
 gemma,B1,Verificador,54,54,2026-12-14,banco de simulación 9 conversaciones
 gemma,B1,Registro,51,54,2026-12-14,juez Opus por respuesta
 gemma,B2,Verificador,54,54,2026-12-14,banco de simulación 9 conversaciones
 gemma,B2,Registro,54,54,2026-12-14,juez Opus por respuesta
+gemma,C1,Verificador,48,48,2026-12-14,banco de simulación 8 conversaciones
+gemma,C1,Registro,48,48,2026-12-14,juez Opus por respuesta (rúbrica permisiva)
 registro-402,A1,Línea base,31,48,2026-12-14,juez Opus por respuesta
 registro-402,A1,Prompt con ejemplos,31,48,2026-12-14,juez Opus por respuesta
 registro-402,A1,Redacción llana,35,48,2026-12-14,juez Opus por respuesta
 registro-402,A2,Línea base,40,48,2026-12-14,juez Opus por respuesta
 registro-402,A2,Prompt con ejemplos,42,48,2026-12-14,juez Opus por respuesta
 registro-402,A2,Redacción llana,46,48,2026-12-14,juez Opus por respuesta
+registro-402,A1,Reintento de estilo,42,48,2026-12-14,juez Opus por respuesta
+registro-402,A2,Reintento de estilo,46,48,2026-12-14,juez Opus por respuesta
+recuperacion,A1,Turnos con recuperación,1,40,2026-12-14,banco de simulación
+recuperacion,A2,Turnos con recuperación,3,40,2026-12-14,banco de simulación
+recuperacion,B1,Turnos con recuperación,1,45,2026-12-14,banco de simulación
+recuperacion,B2,Turnos con recuperación,5,45,2026-12-14,banco de simulación
+recuperacion,C1,Turnos con recuperación,4,40,2026-12-14,banco de simulación
