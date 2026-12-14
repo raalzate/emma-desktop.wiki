@@ -16,7 +16,7 @@ Fuentes en el repo: `evals/` (baterías), `scripts/eval-simulacion.mjs` (banco),
 
 - **Con un modelo grande (Claude Sonnet) los cinco niveles pasan del 88 %.**
 - **Con Gemma local el formato se cumple en todos los niveles; en A1 el vocabulario llega al 88 %** (era 65 % al empezar).
-- **El agente de escena tiene una brecha abierta:** 7 % de los turnos cae en la frase de recuperación (meta 0).
+- **La brecha del agente de escena tiene arreglo en revisión:** caía en la frase de recuperación en 7 % de los turnos (14 de 210); con el arreglo del issue #406, 0 de 210 en una corrida por nivel (meta 0).
 - **Sin medir:** DeepSeek y OpenRouter, y la velocidad en producción con el reintento de estilo.
 
 ## Evaluación del agente por dimensión
@@ -31,7 +31,7 @@ Datos del banco de simulación del 2026‑12‑14 con Gemma local: 5 niveles, 42
 |---|---|---|---|
 | **Tasa de éxito de la tarea** | Conversaciones del guion que llegan al final sin colgarse | 42 / 42 con IA local; 7 / 8 con respuestas en Gemini | Parcial: no se mide si la escena **cubre sus metas** ni si cierra bien |
 | **Eficiencia de pasos** | Llamadas al modelo antes de que el aprendiz vea la respuesta (SC‑003) | media 1,1; máximo 2 (meta ≤ 2) | Medido |
-| **Detección de bucles** | Tope fijo por turno: una generación, un reintento y una frase de recuperación; nunca un tercer intento | 24 reintentos del validador y 3 de estilo en 210 turnos; 14 terminaron en frase de recuperación (7 %, meta 0) | Medido: no hay bucles, pero la recuperación es alta (#406) |
+| **Detección de bucles** | Tope fijo por turno: una generación, un reintento y una frase de recuperación; nunca un tercer intento | 24 reintentos del validador y 3 de estilo en 210 turnos; 14 terminaron en frase de recuperación (7 %, meta 0). Con el arreglo (#406): 15 reintentos del validador y 0 recuperaciones | Medido: no hay bucles; la recuperación bajó a 0 en una corrida por nivel |
 | **Relevancia y formato** | Verificador por nivel, juez de registro, preguntas del aprendiz contestadas (SC‑006) | Verificador 252 / 252; registro 88 % a 100 % según nivel; 68 / 69 preguntas contestadas | Medido |
 | **Latencia total** | Primera palabra visible, respuesta completa, escena lista (SC‑001, 002, 007) | En producción: mediana 3,9 s, p95 6,8 s (meta 4 s) | Medido: cumple la mediana, no el p95 |
 | **Fidelidad (*groundedness*)** | Veto determinista: la respuesta no puede contradecir las horas de los hechos de la escena | El veto corre en cada turno; no hay cifra propia de aciertos y falsos positivos | Parcial: sin juez de fidelidad sobre los hechos de la escena |
@@ -208,7 +208,7 @@ El verificador pasa casi todo porque mide largo y forma. El registro muestra lo 
 
 ![Recuperaciones del agente](evaluaciones/recuperacion.png)
 
-Última corrida de cada nivel (2026‑12‑14, Gemma local, **modo desarrollo**):
+Corrida de cada nivel **antes del arreglo del issue #406** (2026‑12‑14, Gemma local, **modo desarrollo**):
 
 | KPI | Meta | A1 | A2 | B1 | B2 | C1 |
 |---|---|---|---|---|---|---|
@@ -219,7 +219,30 @@ El verificador pasa casi todo porque mide largo y forma. El registro muestra lo 
 | Reintentos del validador del agente | — | 2 | 3 | 6 | 6 | 7 |
 | SC‑002 respuesta completa (p50 / p95) | — | 4,9 / 9,9 s | 4,1 / 8,3 s | 4,3 / 8,6 s | 4,3 / 8,6 s | 4,6 / 11,2 s |
 
-**El agente cae en la frase de recuperación en 14 de 210 turnos (7 %).** Pasa cuando el validador del agente veta dos generaciones seguidas; no lo causa el reintento de estilo. Está registrado en el issue #406 y sin arreglar.
+**El agente caía en la frase de recuperación en 14 de 210 turnos (7 %).** Pasa cuando el validador del agente veta dos generaciones seguidas; no lo causa el reintento de estilo.
+
+#### Causa y arreglo (issue #406, pull request #408 en revisión)
+
+No se sabía qué tumbaba las respuestas: el validador sólo decía sí o no. Ahora cada rechazo queda en la traza con su motivo y el banco lo cuenta. Una corrida de diagnóstico (85 turnos) dio 19 rechazos, **todos del veto de re‑pregunta**, y las respuestas vetadas eran correctas:
+
+| El aprendiz dijo | La persona respondió (vetada) | Por qué se vetaba |
+|---|---|---|
+| «When is your talk?» | «My talk is on Thursday morning… Are you staying for the demo on Friday?» | «talk» es palabra del tema «charlas», ya cubierto |
+| «I added unit tests for the new validation rules.» | «…What edge cases are those validation rules designed to catch?» | «tests» es palabra del tema «pruebas», ya cubierto |
+| «The contract.» | «So you're on the API contract today, which is exactly what we need…» | «what» contaba como pregunta y «today» como tema cubierto |
+
+Qué cambió: el veto sólo mira las oraciones que piden algo; seguir lo que el aprendiz acaba de decir no es re‑preguntar; citar la hora que dijo el aprendiz no es inventar una; y si las dos generaciones caen, se conserva lo que la persona afirma y se descarta la pregunta vetada (rescate). La frase genérica queda como último recurso.
+
+| Nivel | Turnos | Recuperaciones antes | Ahora | Reintentos del validador | Rescates |
+|---|---|---|---|---|---|
+| A1 | 40 | 1 | **0** | 2 → 1 | 0 |
+| A2 | 40 | 3 | **0** | 3 → 3 | 3 |
+| B1 | 45 | 1 | **0** | 6 → 4 | 1 |
+| B2 | 45 | 5 | **0** | 6 → 3 | 2 |
+| C1 | 40 | 4 | **0** | 7 → 4 | 0 |
+| Total | 210 | 14 | **0** | 24 → 15 | 6 |
+
+Límites: es una corrida por nivel, así que 0 de 210 no garantiza 0 siempre. El veto todavía rechazó 22 respuestas, varias discutibles; cuestan un reintento, no la frase genérica. En los 6 rescates la persona contesta pero no pregunta. Preguntas del aprendiz contestadas: 68 de 69. Un turno de B1 quedó sin respuesta por tiempo porque la máquina estaba cargada al medir; por eso no se publican tiempos de esta corrida.
 
 Los tiempos en modo desarrollo **no valen como medida de velocidad**. La medición de referencia es en producción (A‑B‑B‑A, 80 turnos por variante):
 
@@ -277,5 +300,6 @@ El banco nunca se corre contra el perfil real del usuario: usa una copia del sto
 | 2026‑12‑14 | Primera batería de B1; «a.m.» ya no corta la respuesta | #400 |
 | 2026‑12‑14 | Registro de Gemma local en A1 y A2; redacción llana | #402 |
 | 2026‑12‑14 | Verificador dentro del turno; primera batería de C1; banco con Gemini; recuperaciones del agente | #405, #406 |
+| 2026‑12‑14 | Motivo de cada rechazo en la traza; veto de re‑pregunta acotado; rescate antes de la recuperación | #406 (pull request #408, en revisión) |
 
 Ver también [[IA local e híbrida]], [[Flujos agénticos]] y [[Estado del proyecto]].

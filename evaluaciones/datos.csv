@@ -27,8 +27,13 @@ registro-402,A2,Prompt con ejemplos,42,48,2026-12-14,juez Opus por respuesta
 registro-402,A2,Redacción llana,46,48,2026-12-14,juez Opus por respuesta
 registro-402,A1,Reintento de estilo,42,48,2026-12-14,juez Opus por respuesta
 registro-402,A2,Reintento de estilo,46,48,2026-12-14,juez Opus por respuesta
-recuperacion,A1,Turnos con recuperación,1,40,2026-12-14,banco de simulación
-recuperacion,A2,Turnos con recuperación,3,40,2026-12-14,banco de simulación
-recuperacion,B1,Turnos con recuperación,1,45,2026-12-14,banco de simulación
-recuperacion,B2,Turnos con recuperación,5,45,2026-12-14,banco de simulación
-recuperacion,C1,Turnos con recuperación,4,40,2026-12-14,banco de simulación
+recuperacion,A1,Antes,1,40,2026-12-14,banco de simulación
+recuperacion,A2,Antes,3,40,2026-12-14,banco de simulación
+recuperacion,B1,Antes,1,45,2026-12-14,banco de simulación
+recuperacion,B2,Antes,5,45,2026-12-14,banco de simulación
+recuperacion,C1,Antes,4,40,2026-12-14,banco de simulación
+recuperacion,A1,Con el arreglo del veto (#406),0,40,2026-12-14,banco de simulación
+recuperacion,A2,Con el arreglo del veto (#406),0,40,2026-12-14,banco de simulación
+recuperacion,B1,Con el arreglo del veto (#406),0,45,2026-12-14,banco de simulación
+recuperacion,B2,Con el arreglo del veto (#406),0,45,2026-12-14,banco de simulación
+recuperacion,C1,Con el arreglo del veto (#406),0,40,2026-12-14,banco de simulación

@@ -17,7 +17,7 @@ TEXT, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 TITLES = {
     "bateria": ("Batería de casos fijos: corridas que pasan", "Escena con Claude Sonnet, juez Claude Opus"),
     "gemma": ("Gemma local: respuestas que pasan", "Banco de simulación, 48 respuestas (A1, A2, C1) y 54 (B1, B2)"),
-    "recuperacion": ("Agente de escena: turnos que caen en la frase de recuperación", "Gemma local, banco de simulación. Meta: 0"),
+    "recuperacion": ("Agente de escena: turnos que caen en la frase de recuperación", "Gemma local, banco de simulación, una corrida por nivel. Meta: 0"),
     "registro-402": ("Registro de Gemma local en A1 y A2", "Respuestas que pasan el juez, de 48, según la variante"),
 }
 
