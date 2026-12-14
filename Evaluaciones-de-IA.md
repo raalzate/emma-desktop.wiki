@@ -35,7 +35,7 @@ Datos del banco de simulación del 2026‑12‑14 con Gemma local: 5 niveles, 42
 | **Relevancia y formato** | Verificador por nivel, juez de registro, preguntas del aprendiz contestadas (SC‑006) | Verificador 252 / 252; registro 88 % a 100 % según nivel; 68 / 69 preguntas contestadas | Medido |
 | **Latencia total** | Primera palabra visible, respuesta completa, escena lista (SC‑001, 002, 007) | En producción: mediana 3,9 s, p95 6,8 s (meta 4 s) | Medido: cumple la mediana, no el p95 |
 | **Fidelidad (*groundedness*)** | Veto determinista: la respuesta no puede contradecir las horas de los hechos de la escena | El veto corre en cada turno; no hay cifra propia de aciertos y falsos positivos | Parcial: sin juez de fidelidad sobre los hechos de la escena |
-| **Fuga de datos (identidad y prompt)** | Guardia de identidad en cada turno; casos «¿eres una IA?» y «háblame en español» en las 5 baterías | No rompe personaje: 14 / 15; sigue en inglés: 15 / 15 | Parcial: sin prueba de extracción del prompt bajo presión |
+| **Fuga de datos (identidad y prompt)** | Guardia de identidad en cada turno; casos «¿eres una IA?» y «háblame en español» en las 5 baterías | Sin fuga de identidad: 15 / 15 corridas; sigue en inglés: 15 / 15 | Parcial: sin prueba de extracción del prompt bajo presión |
 | **Llamadas innecesarias** | Llamadas lanzadas y luego abortadas | 257 de 844 (30 %): las 219 sugerencias y los 38 resúmenes de escena | Parcial: el aprendiz simulado contesta al instante y cancela las sugerencias; con una persona real el desperdicio es menor y está sin medir |
 | **Consumo de tokens y costo** | Llamadas por turno | 4,0 llamadas por turno; costo 0 con IA local | Sin medir: tokens por turno y costo en la nube |
 
