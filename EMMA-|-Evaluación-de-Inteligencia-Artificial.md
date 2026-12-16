@@ -1,13 +1,3 @@
-# EMMA | Evaluación de Inteligencia Artificial
-
-## Calidad conversacional, cumplimiento del nivel lingüístico y rendimiento del agente
-
-**Fecha de evaluación:** 14 de diciembre de 2026  
-**Versión:** v0.14.0 en preparación  
-**Referencia técnica:** PR #407 sobre `main`, commit `c25c059`
-
----
-
 ## 1. Resumen ejecutivo
 
 EMMA incorpora un esquema de evaluación diseñado para verificar que la inteligencia artificial proporcione una experiencia de aprendizaje consistente, adaptada al nivel de inglés del usuario y capaz de mantener conversaciones fluidas dentro de escenarios profesionales.
