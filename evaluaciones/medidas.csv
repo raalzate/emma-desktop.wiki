@@ -1,0 +1,24 @@
+grafica,grupo,serie,valor,unidad,fecha,fuente
+latencia,Mediana,Antes (v0.13.3),4.8,s,2026-11-26,banco en producción A-B-B-A 80 turnos por variante (#386)
+latencia,Percentil 95,Antes (v0.13.3),8.6,s,2026-11-26,banco en producción A-B-B-A 80 turnos por variante (#386)
+latencia,Mediana,Después (v0.13.4),3.9,s,2026-11-26,banco en producción A-B-B-A 80 turnos por variante (#386)
+latencia,Percentil 95,Después (v0.13.4),6.8,s,2026-11-26,banco en producción A-B-B-A 80 turnos por variante (#386)
+nube,Mediana,Sin respaldo,3.5,s,2026-11-26,banco en producción A-B-B-A 100 turnos por variante con Gemini (#372)
+nube,Percentil 95,Sin respaldo,12.5,s,2026-11-26,banco en producción A-B-B-A 100 turnos por variante con Gemini (#372)
+nube,Máximo,Sin respaldo,50.4,s,2026-11-26,banco en producción A-B-B-A 100 turnos por variante con Gemini (#372)
+nube,Mediana,"Respaldo local a 1,5 s",4.2,s,2026-11-26,banco en producción A-B-B-A 100 turnos por variante con Gemini (#372)
+nube,Percentil 95,"Respaldo local a 1,5 s",8.1,s,2026-11-26,banco en producción A-B-B-A 100 turnos por variante con Gemini (#372)
+nube,Máximo,"Respaldo local a 1,5 s",9.1,s,2026-11-26,banco en producción A-B-B-A 100 turnos por variante con Gemini (#372)
+reintentos,A1,Antes,2,reintentos,2026-12-14,banco de simulación 40 turnos
+reintentos,A2,Antes,3,reintentos,2026-12-14,banco de simulación 40 turnos
+reintentos,B1,Antes,6,reintentos,2026-12-14,banco de simulación 45 turnos
+reintentos,B2,Antes,6,reintentos,2026-12-14,banco de simulación 45 turnos
+reintentos,C1,Antes,7,reintentos,2026-12-14,banco de simulación 40 turnos
+reintentos,A1,Con el arreglo (#406),1,reintentos,2026-12-14,banco de simulación 40 turnos
+reintentos,A2,Con el arreglo (#406),3,reintentos,2026-12-14,banco de simulación 40 turnos
+reintentos,B1,Con el arreglo (#406),4,reintentos,2026-12-14,banco de simulación 45 turnos
+reintentos,B2,Con el arreglo (#406),3,reintentos,2026-12-14,banco de simulación 45 turnos
+reintentos,C1,Con el arreglo (#406),4,reintentos,2026-12-14,banco de simulación 40 turnos
+llamadas,Completadas,Llamadas,587,llamadas,2026-12-14,traza del banco de simulación 210 turnos
+llamadas,Sugerencias canceladas,Llamadas,219,llamadas,2026-12-14,traza del banco de simulación 210 turnos
+llamadas,Resúmenes de escena cancelados,Llamadas,38,llamadas,2026-12-14,traza del banco de simulación 210 turnos

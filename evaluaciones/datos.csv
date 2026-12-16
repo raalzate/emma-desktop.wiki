@@ -37,3 +37,7 @@ recuperacion,A2,Con el arreglo del veto (#406),0,40,2026-12-14,banco de simulaci
 recuperacion,B1,Con el arreglo del veto (#406),0,45,2026-12-14,banco de simulación
 recuperacion,B2,Con el arreglo del veto (#406),0,45,2026-12-14,banco de simulación
 recuperacion,C1,Con el arreglo del veto (#406),0,40,2026-12-14,banco de simulación
+modelos-a2,Formato del nivel,Gemma local,48,48,2026-12-14,banco de simulación 8 conversaciones
+modelos-a2,Vocabulario del nivel,Gemma local,46,48,2026-12-14,juez Opus por respuesta
+modelos-a2,Formato del nivel,Gemini (nube),42,42,2026-12-14,banco de simulación 7 conversaciones
+modelos-a2,Vocabulario del nivel,Gemini (nube),38,42,2026-12-14,juez Opus por respuesta

@@ -26,7 +26,7 @@ Ver [[Contexto académico]].
 - [[Arquitectura]] — capas + hexagonal, procesos Electron, C4 (contexto y contenedores), persistencia e IPC.
 - [[IA local e híbrida]] — router de motores, Gemma/LiteRT‑LM, Whisper, voz local Kokoro, presupuestos de tokens, privacidad.
 - [[Flujos agénticos]] — el patrón «el LLM juzga, el código decide», onboarding ReAct, turno de chat, juez del turno, cierre y feedback.
-- [[Evaluaciones de IA]] — verificador por nivel, baterías promptfoo, banco de simulación, métricas, KPIs y resultados.
+- [[Evaluación de inteligencia artificial en EMMA]] — verificador por nivel, baterías promptfoo, banco de simulación, métricas, KPIs y resultados.
 - [[Diagramas BPMN]] — las vistas de proceso del producto (turno de chat, ruta y progresión, repaso SRS, voz y pronunciación, onboarding, simulación y feedback).
 
 **Cómo se trabaja**
