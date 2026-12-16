@@ -2,7 +2,7 @@
 **Calidad conversacional, adaptación al nivel de inglés y comportamiento del agente.**
 
 **Fecha de referencia:** 14 de diciembre de 2026  
-**Versión evaluada:** v0.14.0 en preparación · pull requests [#407](https://github.com/raalzate/emma-desktop/pull/407) y [#408](https://github.com/raalzate/emma-desktop/pull/408)
+**Versión evaluada:** [v0.14.0](https://github.com/raalzate/emma-desktop/releases/tag/v0.14.0), publicada el 15 de diciembre de 2026 · pull requests [#407](https://github.com/raalzate/emma-desktop/pull/407) y [#408](https://github.com/raalzate/emma-desktop/pull/408)
 
 Cada cifra de esta página tiene su origen en la sección [11. Fuentes de los datos](#11-fuentes-de-los-datos). Los datos de las gráficas están en [`datos.csv`](https://raw.githubusercontent.com/wiki/raalzate/emma-desktop/evaluaciones/datos.csv) y [`medidas.csv`](https://raw.githubusercontent.com/wiki/raalzate/emma-desktop/evaluaciones/medidas.csv).
 
