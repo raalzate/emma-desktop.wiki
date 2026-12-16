@@ -1,4 +1,3 @@
-# Evaluación de inteligencia artificial en EMMA
 
 **Calidad conversacional, adaptación al nivel de inglés y comportamiento del agente.**
 
